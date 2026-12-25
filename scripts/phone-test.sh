@@ -5,6 +5,7 @@ APP=io.github.sajibahmednls.dhakadrift
 mkdir -p phone
 adb install dhaka-drift.apk
 adb shell cmd connectivity airplane-mode enable
+adb shell settings put secure immersive_mode_confirmations confirmed # skip the first-run full screen tip
 adb logcat -c
 adb shell am start -W -n $APP/.MainActivity
 sleep 20

@@ -2,5 +2,8 @@
   "appId": "io.github.sajibahmednls.dhakadrift",
   "appName": "Dhaka Drift",
   "webDir": "dist",
-  "backgroundColor": "#101626"
+  "backgroundColor": "#101626",
+  "plugins": {
+    "SystemBars": { "insetsHandling": "disable" }
+  }
 }
