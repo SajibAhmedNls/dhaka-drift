@@ -1,0 +1,89 @@
+@import '@fontsource/racing-sans-one/latin-400.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
+@import '@fontsource/barlow-condensed/latin-700.css';
+
+/* Colours come from Dhaka rickshaw art: marigold, hot pink and peacock green on night blue. */
+:root {
+  --ink: #101626; --panel: rgba(16, 22, 38, .88); --line: rgba(255, 255, 255, .14);
+  --text: #fff6e4; --soft: #bcc3d6; --gold: #ffb81f; --pink: #f0306d; --green: #17b890;
+  --l: max(20px, env(safe-area-inset-left)); --r: max(20px, env(safe-area-inset-right));
+  --t: max(12px, env(safe-area-inset-top)); --b: max(14px, env(safe-area-inset-bottom));
+}
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; background: var(--ink); overscroll-behavior: none; }
+body { font: 600 17px/1.25 'Barlow Condensed', sans-serif; color: var(--text); user-select: none; -webkit-user-select: none; touch-action: none; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#view, #touch, #hud, #ui { position: fixed; inset: 0; width: 100%; height: 100%; }
+#hud { pointer-events: none; text-shadow: 0 2px 6px rgba(0, 0, 0, .55); }
+#ui:empty { display: none; }
+
+.coin::before { content: ''; display: inline-block; width: .8em; height: .8em; margin-right: .3em; border-radius: 50%; background: var(--gold); box-shadow: inset 0 0 0 .13em #c47a00; vertical-align: -.05em; }
+
+.score { position: absolute; left: var(--l); top: var(--t); }
+.score b { display: block; font: 400 38px/1 'Racing Sans One', sans-serif; font-variant-numeric: tabular-nums; }
+.score span { color: #e6e9f2; font-size: 19px; }
+.right { position: absolute; right: var(--r); top: var(--t); display: flex; align-items: center; gap: 16px; font-size: 24px; }
+#pause { pointer-events: auto; width: 48px; height: 48px; border-radius: 12px; background: var(--panel); display: flex; align-items: center; justify-content: center; gap: 6px; }
+#pause i { width: 5px; height: 18px; background: var(--text); }
+.speed { position: absolute; left: 50%; top: var(--t); transform: translateX(-50%); text-align: center; line-height: 1; }
+.speed b { font: 400 46px/1 'Racing Sans One', sans-serif; display: block; font-variant-numeric: tabular-nums; }
+#flash { position: absolute; top: 23%; left: 0; right: 0; text-align: center; font: 400 32px 'Racing Sans One', sans-serif; color: var(--gold); opacity: 0; }
+#flash.on { animation: flash .9s ease-out; }
+@keyframes flash { 0% { opacity: 0; transform: scale(.7); } 15% { opacity: 1; transform: scale(1.08); } 65% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-12px); } }
+#hint { position: absolute; left: 50%; top: 23%; transform: translateX(-50%); background: var(--panel); padding: 7px 16px; border-radius: 12px; font-size: 18px; white-space: nowrap; text-align: center; transition: opacity .4s; }
+#hint:empty { opacity: 0; }
+#steer { pointer-events: auto; position: absolute; left: var(--l); bottom: var(--b); display: flex; width: min(34vw, 270px); height: min(34vh, 124px); background: rgba(16, 22, 38, .45); border: 2px solid var(--line); border-radius: 22px; touch-action: none; }
+.arrow { flex: 1; display: grid; place-items: center; border-radius: 19px; }
+.arrow::after { content: ''; width: 24px; height: 24px; border: solid var(--text); border-width: 6px 6px 0 0; transform: translateX(-5px) rotate(45deg); }
+.arrow.left::after { transform: translateX(5px) rotate(-135deg); }
+.arrow.on, #pedals button.on { background: rgba(255, 184, 31, .6); }
+#pedals { position: absolute; right: var(--r); bottom: var(--b); display: flex; align-items: flex-end; gap: 12px; }
+#pedals button { pointer-events: auto; touch-action: none; border: 2px solid var(--line); background: rgba(16, 22, 38, .45); border-radius: 22px; font-size: 21px; font-weight: 700; }
+#brake { width: 92px; height: min(26vh, 92px); } #gas { width: 104px; height: min(36vh, 132px); }
+
+.screen { height: 100%; padding: var(--t) var(--r) var(--b) var(--l); display: flex; flex-direction: column; gap: 10px; }
+.shade { background: rgba(10, 14, 26, .66); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px; }
+.bar h2 { font: 400 28px/1 'Racing Sans One', sans-serif; flex: 1; }
+.purse { font-size: 25px; font-weight: 700; background: var(--panel); border-radius: 12px; padding: 7px 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .3em; min-height: 48px; padding: 8px 20px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); font-size: 20px; font-weight: 700; }
+.btn:active { transform: translateY(2px); }
+.btn.go { background: var(--gold); color: #2a1700; border-color: transparent; }
+.btn.off { opacity: .55; }
+.title { font: 400 min(17vh, 78px)/.86 'Racing Sans One', sans-serif; color: var(--gold); text-shadow: 0 4px 0 #a01645, 0 8px 22px rgba(0, 0, 0, .5); }
+.home { justify-content: space-between; }
+.home .bar { align-items: flex-start; }
+.home .play { font: 400 34px/1 'Racing Sans One', sans-serif; padding: 16px 46px; min-height: 68px; }
+.home nav { display: flex; gap: 10px; flex-wrap: wrap; }
+.home .best { font-size: 21px; text-shadow: 0 2px 6px #000; }
+.row { display: flex; align-items: center; gap: 12px; }
+.row.end { justify-content: space-between; align-items: flex-end; }
+.stats { width: min(46%, 360px); background: var(--panel); border-radius: 16px; padding: 12px 16px; display: grid; gap: 8px; }
+.stats h3 { font: 400 26px/1.1 'Racing Sans One', sans-serif; }
+.stat { display: grid; grid-template-columns: 74px 1fr auto; gap: 10px; align-items: center; }
+.meter { height: 9px; border-radius: 5px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--green); border-radius: 5px; }
+.stat .btn { min-height: 44px; min-width: 88px; padding: 4px 10px; font-size: 18px; }
+.fill { flex: 1; min-height: 0; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.card { border-radius: 16px; padding: 14px; text-align: left; display: flex; flex-direction: column; justify-content: flex-end; border: 3px solid transparent; background-origin: border-box !important; font-size: 19px; min-height: 0; text-shadow: 0 1px 5px rgba(0, 0, 0, .6); }
+.card b { font: 400 25px/1.1 'Racing Sans One', sans-serif; }
+.card.on { border-color: #fff; }
+.card.city { background: linear-gradient(#3b2a63, #f0306d 60%, #2a2440 61%); } .card.desert { background: linear-gradient(#3d97d6, #f3cf8f 60%, #b8763a 61%); } .card.snow { background: linear-gradient(#4f86c0, #cfe2f0 60%, #6f8dab 61%); }
+.seg { display: flex; background: var(--panel); border-radius: 12px; padding: 3px; }
+.seg button { min-height: 44px; padding: 4px 16px; border-radius: 9px; font-size: 19px; color: var(--soft); }
+.seg button.on { background: var(--gold); color: #2a1700; }
+.list { display: grid; gap: 10px; align-content: center; width: min(100%, 640px); margin: 0 auto; }
+.item { background: var(--panel); border-radius: 14px; padding: 10px 16px; display: grid; gap: 7px; font-size: 21px; }
+.item > div:first-child { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.item small { font-size: 17px; color: var(--soft); }
+.over { align-items: center; justify-content: center; gap: 12px; text-align: center; }
+.over h2 { font: 400 40px/1 'Racing Sans One', sans-serif; }
+.over .big { font: 400 min(19vh, 76px)/1 'Racing Sans One', sans-serif; color: var(--gold); font-variant-numeric: tabular-nums; }
+.facts { display: flex; gap: 26px; font-size: 20px; color: var(--soft); flex-wrap: wrap; justify-content: center; }
+.facts b { display: block; color: var(--text); font-size: 25px; }
+.done { color: #6ff0cd; font-size: 20px; }
+@media (max-height: 340px) { .title { font-size: 44px; } .home .play { min-height: 54px; padding: 10px 34px; } .stats { padding: 8px 14px; gap: 4px; } }
+@media (orientation: portrait) { .cards { grid-template-columns: 1fr; } .stats { width: 100%; } .bar { flex-wrap: wrap; } }

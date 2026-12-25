@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:">
+<link rel="icon" href="/icon.svg">
+<title>Dhaka Drift</title>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="touch"></div>
+<div id="hud" hidden>
+  <div class="score"><b id="score">0</b><span id="metres">0 m</span></div>
+  <div class="right"><span class="coin" id="runCoins">0</span><button id="pause" aria-label="Pause"><i></i><i></i></button></div>
+  <div class="speed"><b id="kmh">0</b><span>km/h</span></div>
+  <div id="flash"></div>
+  <div id="hint"></div>
+  <div id="pads">
+    <div id="steer"><span class="arrow left"></span><span class="arrow"></span></div>
+    <div id="pedals"><button id="brake">Brake</button><button id="gas">Gas</button></div>
+  </div>
+</div>
+<main id="ui"></main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
