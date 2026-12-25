@@ -1,0 +1,44 @@
+# --- Secrets: never commit ---
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+key.properties
+google-services.json
+service-account*.json
+credentials*.json
+secrets/
+.npmrc
+
+# --- Dependencies and build output ---
+node_modules/
+dist/
+*.apk
+*.aab
+*.idsig
+
+# --- Android ---
+local.properties
+.gradle/
+android/build/
+android/app/build/
+android/app/release/
+android/captures/
+android/app/src/main/assets/public/
+.cxx/
+*.hprof
+
+# --- Editor, OS, local tools ---
+.idea/
+.vscode/
+*.iml
+.claude/
+.DS_Store
+Thumbs.db
+*.log
